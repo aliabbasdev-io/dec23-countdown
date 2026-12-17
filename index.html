@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dec 23 Countdown</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #111;
+      color: #fff;
+      text-align: center;
+    }
+    #timer { font-size: 2rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>Until Dec 23 at 1:00 PM</h1>
+    <div id="timer">Loading...</div>
+  </div>
+
+  <script>
+    function getTarget() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 11, 23, 13, 0, 0); // Month 11 = December
+      if (target <= now) {
+        target = new Date(now.getFullYear() + 1, 11, 23, 13, 0, 0);
+      }
+      return target;
+    }
+
+    const target = getTarget();
+
+    function updateCountdown() {
+      const now = new Date();
+      const totalSeconds = Math.max(0, Math.floor((target - now) / 1000));
+
+      const days = Math.floor(totalSeconds / 86400);
+      const remAfterDays = totalSeconds % 86400;
+      const hours = Math.floor(remAfterDays / 3600);
+      const seconds = remAfterDays % 60;
+
+      document.getElementById("timer").textContent =
+        `${days} days, ${hours} hours, and ${seconds} seconds`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
